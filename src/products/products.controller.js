@@ -36,6 +36,10 @@ export const addProduct = async (req, res) => {
   }
 };
 
+
+
+
+
 export const getAllProducts=async (req, res) => {
   const allProducts = await ProductModel.find()
 
