@@ -3,18 +3,15 @@ import dotenv from "dotenv";
 import cors from "cors";
 import { connectDB } from "./dbConnection/dbConnection.js";
 import userRouter from "./src/users/user.routes.js";
-import ProductRouter from "./src/products/products.routes.js";
- 
-// Routes
+import programmRouter from "./src/program/programm.routes.js";
+import TicketRouter from "./src/Tickets/Tickets.routes.js";
+
+
 
 dotenv.config();
 connectDB();
 
 const app = express();
-
-
-
-
 
 
 app.use(express.json());
@@ -28,7 +25,9 @@ app.use(cors({
 
 // Routes
 app.use(userRouter)
-app.use(ProductRouter)
+app.use(programmRouter)
+app.use(TicketRouter)
+
 
 app.get("/", (req, res) => {
   res.send("API is running with Socket.IO...");

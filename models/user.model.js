@@ -14,20 +14,13 @@ const UserSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
+          minlength: 6
   },
-  phone: {
-    type: Number,
-    required: true,
-  },
-  role: {
-    type: String,
-    enum: ['user', 'admin',"moderator"],
-    default: 'admin',
-  },
-  image: {
-    type: String,
-    default: '',
-  },
+role: {
+      type: String,
+      enum: ["admin", "customer"],
+      default: "customer"
+    }
 },{timestamps: true});
 
 
